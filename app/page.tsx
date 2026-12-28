@@ -18,7 +18,7 @@ export default function Home() {
           {questions().map((q) => (
             <li key={q.slug}>
               <Link href={`/q/${q.slug}`}>{q.text}</Link>
-              <span>추천 이름 {asked(q.slug).length}개의 당류 확인</span>
+              <span>추천 이름 {asked(q.slug).length}개 중 {asked(q.slug).filter((r) => r.g).length}개의 당류 확인</span>
             </li>
           ))}
         </ul>
