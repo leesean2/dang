@@ -3,6 +3,8 @@ import { CartList } from "../components/Cart.tsx";
 import FamilyView from "../components/FamilyView.tsx";
 import { answers, asked, catalog, featured, flavors, fresh, questions } from "../lib/data.ts";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 export default function Home() {
   const items = catalog.families.flatMap((f) => flavors(f).map((x) => ({ code: x.code, name: x.name, g: x.g, href: `/p/${f.id}` })));
   return (
