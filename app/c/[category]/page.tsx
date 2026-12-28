@@ -11,7 +11,7 @@ const find = async (p: Props["params"]) => { const { category } = await p; retur
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = await find(params);
   if (!c) return {};
-  return { title: `${c.name} 당류`, description: `AI가 추천한 ${c.name}와 추천하지 않은 제품의 ${c.serving}${c.unit}당 당류를 공식 자료로 봅니다.`, openGraph: shareImage(c.id), alternates: { canonical: `/c/${c.id}` } };
+  return { title: `${c.name} 당류`, description: `${c.name}의 ${c.serving}${c.unit}당 당류를 공식 자료로 봅니다. AI가 추천한 제품과 추천하지 않은 제품을 함께 보여 줍니다.`, openGraph: shareImage(c.id), alternates: { canonical: `/c/${c.id}` } };
 }
 
 export default async function Page({ params }: Props) {

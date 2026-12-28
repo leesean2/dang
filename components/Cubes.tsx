@@ -35,25 +35,32 @@ export default function Cubes({ count, label }: { count: number; label: string }
   const [needsAsk, setNeedsAsk] = useState(false);
   const [tilting, setTilting] = useState(false);
 
+  // 화면을 떠날 때 떼지 않으면 제품 화면을 오갈 때마다 센서 처리기가 쌓인다
+  const off = useRef<() => void>(undefined);
   const listen = () => {
-    addEventListener("deviceorientation", (e) => {
+    const on = (e: DeviceOrientationEvent) => {
       if (e.gamma == null || e.beta == null) return;
       gravity.current = tilt(e.beta, e.gamma, screen.orientation?.angle ?? 0);
       setTilting(true);
-    });
+    };
+    off.current?.();
+    addEventListener("deviceorientation", on);
+    off.current = () => removeEventListener("deviceorientation", on);
   };
 
   useEffect(() => {
     if (typeof DeviceOrientationEvent === "undefined") return;
     if ((DeviceOrientationEvent as unknown as Permission).requestPermission) setNeedsAsk(true);
     else listen();
+    return () => off.current?.();
   }, []);
 
   useEffect(() => {
     const el = box.current!;
     const nodes = [...el.querySelectorAll<HTMLCanvasElement>(".cube")];
     nodes.forEach(draw);
-    const W = el.clientWidth, H = el.clientHeight;
+    let W = el.clientWidth;
+    const H = el.clientHeight; // 높이는 CSS에서 고정
     const cols = Math.max(1, Math.floor((W - 2 * PAD) / (S + 10)));
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const cubes: Cube[] = nodes.map((n, i) => make(
@@ -67,8 +74,18 @@ export default function Cubes({ count, label }: { count: number; label: string }
       nodes[i].style.transform = `translate(${m.x - cube.w / 2}px, ${m.y - cube.h / 2}px) rotate(${m.angle}rad)`;
       nodes[i].style.opacity = "1";
     });
-    if (still) for (let i = 0; i < 240; i++) step(cubes, gravity.current, W, H);
-    paint();
+    const settle = () => {
+      if (still) for (let i = 0; i < 240; i++) step(cubes, gravity.current, W, H);
+      paint();
+    };
+    settle();
+    // 화면을 돌리거나 창 너비가 바뀌면 벽도 따라 움직인다
+    const resized = new ResizeObserver(() => {
+      if (el.clientWidth === W) return;
+      W = el.clientWidth;
+      settle();
+    });
+    resized.observe(el);
     let raf = 0;
     const loop = () => {
       step(cubes, gravity.current, W, H);
@@ -105,6 +122,7 @@ export default function Cubes({ count, label }: { count: number; label: string }
     addEventListener("pointercancel", up);
     return () => {
       cancelAnimationFrame(raf);
+      resized.disconnect();
       el.removeEventListener("pointerdown", down);
       removeEventListener("pointermove", move);
       removeEventListener("pointerup", up);

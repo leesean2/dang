@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const KEY = "dang.cart";
-const read = (): string[] => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } };
+const read = (): string[] => { try { const v = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } };
 const write = (v: string[]) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} dispatchEvent(new Event(KEY)); };
 
 function useCart() {
