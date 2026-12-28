@@ -1,9 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { at, grab, make, PAD, pose, step, tilt, type Cube } from "@/lib/physics";
 
 const S = 46;
-const PAD = 8;
-type Body = { x: number; y: number; vx: number; vy: number; h: number };
 type Permission = { requestPermission?: () => Promise<string> };
 
 // 삼성 인터넷의 어두운 화면은 CSS 색과 그림을 어둡게 바꾸지만 캔버스는 그대로 둔다. 각설탕이 희게 남도록 캔버스에 그린다.
@@ -29,7 +28,7 @@ function draw(c: HTMLCanvasElement) {
   }
 }
 
-/** 각설탕 쟁반. 휴대폰을 기울이거나 손가락으로 끌면 굴러간다. */
+/** 각설탕 쟁반. 휴대폰을 기울이면 굴러가고, 손가락으로 한 조각씩 잡아 던질 수 있다. */
 export default function Cubes({ count, label }: { count: number; label: string }) {
   const box = useRef<HTMLDivElement>(null);
   const gravity = useRef({ x: 0, y: 1 });
@@ -39,11 +38,7 @@ export default function Cubes({ count, label }: { count: number; label: string }
   const listen = () => {
     addEventListener("deviceorientation", (e) => {
       if (e.gamma == null || e.beta == null) return;
-      const clamp = (v: number) => Math.max(-1, Math.min(1, v));
-      // 바닥에 눕힌 휴대폰(beta 0)에서도 각설탕이 떠 있지 않게 아래로 조금 당긴다.
-      const turn = screen.orientation?.angle ?? 0;
-      const [side, down] = turn === 90 ? [e.beta, -e.gamma] : turn === 270 ? [-e.beta, e.gamma] : [e.gamma, e.beta];
-      gravity.current = { x: clamp(side / 30), y: clamp((down + 15) / 30) };
+      gravity.current = tilt(e.beta, e.gamma, screen.orientation?.angle ?? 0);
       setTilting(true);
     });
   };
@@ -59,71 +54,61 @@ export default function Cubes({ count, label }: { count: number; label: string }
     const nodes = [...el.querySelectorAll<HTMLCanvasElement>(".cube")];
     nodes.forEach(draw);
     const W = el.clientWidth, H = el.clientHeight;
-    const cols = Math.max(1, Math.floor(W / (S + 8)));
+    const cols = Math.max(1, Math.floor((W - 2 * PAD) / (S + 10)));
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const bodies: Body[] = nodes.map((n, i) => {
-      const h = n.classList.contains("half") ? S / 2 : S;
-      const row = Math.floor(i / cols);
-      return {
-        x: (W - cols * (S + 8)) / 2 + (i % cols) * (S + 8) + (row % 2) * 6,
-        y: still ? H - PAD - (row + 1) * (S + 2) + (S - h) : -S - row * (S + 14) - (i % cols) * 9,
-        vx: 0, vy: 0, h,
-      };
+    const cubes: Cube[] = nodes.map((n, i) => make(
+      PAD + S / 2 + 4 + (i % cols) * (S + 10),
+      PAD + S / 2 + 4 + Math.floor(i / cols) * (S + 6),
+      S, n.classList.contains("half") ? S / 2 : S,
+      still ? 0 : (Math.random() - 0.5) * 2.4,
+    ));
+    const paint = () => cubes.forEach((cube, i) => {
+      const m = pose(cube);
+      nodes[i].style.transform = `translate(${m.x - cube.w / 2}px, ${m.y - cube.h / 2}px) rotate(${m.angle}rad)`;
+      nodes[i].style.opacity = "1";
     });
-    const paint = () => bodies.forEach((b, i) => { nodes[i].style.transform = `translate(${b.x}px, ${b.y}px)`; nodes[i].style.opacity = "1"; });
+    if (still) for (let i = 0; i < 240; i++) step(cubes, gravity.current, W, H);
     paint();
     let raf = 0;
-    const step = () => {
-      const g = gravity.current;
-      for (const b of bodies) {
-        b.vx = (b.vx + g.x * 0.7) * 0.96;
-        b.vy = (b.vy + g.y * 0.7) * 0.96;
-        b.x += b.vx;
-        b.y += b.vy;
-      }
-      // 겹친 만큼 짧은 쪽 축으로 밀어낸다
-      for (let pass = 0; pass < 4; pass++) {
-        for (let i = 0; i < bodies.length; i++)
-          for (let j = i + 1; j < bodies.length; j++) {
-            const a = bodies[i], b = bodies[j];
-            const ox = S - Math.abs(a.x - b.x);
-            const oy = Math.min(a.y + a.h - b.y, b.y + b.h - a.y);
-            if (ox <= 0 || oy <= 0) continue;
-            if (ox < oy) {
-              const d = (a.x < b.x ? ox : -ox) / 2;
-              a.x -= d; b.x += d; a.vx *= 0.5; b.vx *= 0.5;
-            } else {
-              const d = (a.y < b.y ? oy : -oy) / 2;
-              a.y -= d; b.y += d; a.vy *= 0.5; b.vy *= 0.5;
-            }
-          }
-        for (const b of bodies) {
-          if (b.x < PAD || b.x > W - S - PAD) { b.x = Math.max(PAD, Math.min(W - S - PAD, b.x)); b.vx *= -0.3; }
-          if (b.y > H - PAD - b.h) { b.y = H - PAD - b.h; b.vy *= -0.25; }
-          if (b.y < 0 && b.vy < 0) { b.y = 0; b.vy = 0; }
-        }
-      }
+    const loop = () => {
+      step(cubes, gravity.current, W, H);
       paint();
-      raf = requestAnimationFrame(step);
+      raf = requestAnimationFrame(loop);
     };
-    if (!still) raf = requestAnimationFrame(step);
+    if (!still) raf = requestAnimationFrame(loop);
 
-    let last: { x: number; y: number } | null = null;
-    const down = (e: PointerEvent) => { last = { x: e.clientX, y: e.clientY }; };
-    const move = (e: PointerEvent) => {
-      if (!last) return;
-      for (const b of bodies) { b.vx += (e.clientX - last.x) * 0.12; b.vy += (e.clientY - last.y) * 0.25; }
-      last = { x: e.clientX, y: e.clientY };
+    // 손가락마다 따로 한 조각씩 잡는다
+    const held = new Map<number, Cube>();
+    const spot = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      return { x: Math.max(PAD, Math.min(W - PAD, e.clientX - r.left)), y: Math.max(PAD, Math.min(H - PAD, e.clientY - r.top)) };
     };
-    const up = () => { last = null; };
+    const down = (e: PointerEvent) => {
+      const { x, y } = spot(e);
+      const cube = cubes[at(cubes, x, y)];
+      if (!cube || cube.held || still) return;
+      grab(cube, x, y);
+      held.set(e.pointerId, cube);
+    };
+    const move = (e: PointerEvent) => {
+      const cube = held.get(e.pointerId);
+      if (cube?.held) Object.assign(cube.held, spot(e));
+    };
+    const up = (e: PointerEvent) => {
+      const cube = held.get(e.pointerId);
+      if (cube) cube.held = undefined;
+      held.delete(e.pointerId);
+    };
     el.addEventListener("pointerdown", down);
     addEventListener("pointermove", move);
     addEventListener("pointerup", up);
+    addEventListener("pointercancel", up);
     return () => {
       cancelAnimationFrame(raf);
       el.removeEventListener("pointerdown", down);
       removeEventListener("pointermove", move);
       removeEventListener("pointerup", up);
+      removeEventListener("pointercancel", up);
     };
   }, [count]);
 
@@ -141,7 +126,7 @@ export default function Cubes({ count, label }: { count: number; label: string }
             setNeedsAsk(false);
             if (ok === "granted") listen();
           }}>기울여서 굴리기 켜기</button>
-        ) : tilting ? "휴대폰을 기울여 보세요" : "손가락으로 밀어 보세요"}
+        ) : tilting ? "기울이거나 조각을 잡아 던져 보세요" : "조각을 잡아 던져 보세요"}
       </p>
     </>
   );

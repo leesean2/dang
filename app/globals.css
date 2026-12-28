@@ -16,9 +16,9 @@ section { margin-top: 36px; }
 .seg button { border: 0; background: transparent; padding: 11px 6px; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 button { font: inherit; color: inherit; cursor: pointer; }
-.tray { position: relative; height: 220px; overflow: hidden; background: var(--tray); border-radius: 16px; touch-action: none; }
+.tray { position: relative; height: 220px; overflow: hidden; background: var(--tray); border-radius: 16px; }
 .tray > p { color: #fff; text-align: center; margin-top: 96px; }
-.cube { position: absolute; left: 0; top: 0; width: 46px; height: 46px; opacity: 0; }
+.cube { position: absolute; left: 0; top: 0; width: 46px; height: 46px; opacity: 0; touch-action: none; cursor: grab; }
 .cube.half { height: 23px; }
 .hint { margin: 8px 0 0; font-size: 14px; color: var(--sub); min-height: 24px; }
 fieldset { border: 0; padding: 0; margin: 18px 0 0; }
