@@ -1,12 +1,10 @@
 "use client";
 import { useState } from "react";
-import { cubes, CUBE_G } from "../lib/sugar.ts";
+import { cubes, words } from "../lib/sugar.ts";
 import { AddToCart } from "./Cart.tsx";
 import Cubes from "./Cubes.tsx";
 
 type Flavor = { code: string; name: string; maker: string; per100: number; g: number; cubes: number };
-
-const words = (g: number, n: number) => (g <= 0 ? "각설탕 없음" : g < CUBE_G / 2 ? "각설탕 반 조각도 안 됨" : `각설탕 ${n}조각`);
 
 export default function Viewer({ flavors, serving, unit, first }: { flavors: Flavor[]; serving: number; unit: string; first: string }) {
   const [code, setCode] = useState(first);

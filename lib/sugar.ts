@@ -17,6 +17,8 @@ export const cubes = (g: number) => (g <= 0 ? 0 : Math.max(0.5, Math.round((g / 
 const SUGAR = /(?:당류|(?<![가-힣]|[\d)g]\s?|[lL]\s?)당(?:\s*함량)?)(?:가|이|은|는)?[\s:*]*(?:약\s*)?(\d+(?:\.\d+)?)\s*g/;
 const BASIS = /(\d+(?:\.\d+)?)\s*(g|m[lL])\s*(?=\)|당(?!류)|기준|에)/g;
 
+export const words = (g: number, n = cubes(g)) => (g <= 0 ? "각설탕 없음" : g < CUBE_G / 2 ? "각설탕 반 조각도 안 됨" : `각설탕 ${n}조각`);
+
 /** AI 답 한 줄에서 당류 g과, 그 앞에 적힌 기준량을 읽는다. */
 export function claim(line: string): { sugar: number; per: number | null; unit: Unit | null } | null {
   const m = SUGAR.exec(line);

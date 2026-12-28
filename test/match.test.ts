@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { exact, index, says } from "../lib/match.ts";
+import { exact, index, says, tally } from "../lib/match.ts";
 import type { Catalog } from "../lib/types.ts";
 
 const c: Catalog = JSON.parse(readFileSync("data/products.json", "utf8"));
@@ -52,4 +52,14 @@ test("굵은 글씨 부정문, 둘 중 하나, 다른 제품의 값", () => {
   assert.deepEqual(says(ix, "매일두유 99.9는 **당류 0g** 을 뜻하는 건 아니에요."), []);
   assert.deepEqual(says(ix, "전두유 무가당 또는 연세두유 무가당 국산약콩. 당류는 0.6g입니다."), []);
   assert.deepEqual(says(ix, "### 매일두유 99.9\n- 칼로리를 가볍게: 한미 무가당, 당류 0.7g"), []);
+});
+
+test("질문의 추천은 AI 수로 세고, 같은 제품의 다른 이름은 합친다", () => {
+  const rows = tally([
+    { name: "가 두유", m: "a", target: null },
+    { name: "가두유", m: "b", target: null },
+    { name: "가두유", m: "b", target: null },
+    { name: "나", m: "a", target: "x" },
+  ]);
+  assert.deepEqual(rows.map((r) => [r.name, r.ais]), [["가 두유", 2], ["나", 1]]);
 });

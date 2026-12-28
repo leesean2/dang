@@ -38,3 +38,16 @@ export function says(ix: Index, text: string) {
   }
   return out;
 }
+
+/** 한 질문의 한 주 추천을 이름별로 모아, 추천한 AI가 많은 순으로 놓는다. */
+export function tally(picks: { name: string; m: string; target: string | null }[]) {
+  const by = new Map<string, { name: string; target: string | null; ais: Set<string> }>();
+  for (const p of picks) {
+    const key = p.target ?? norm(p.name);
+    const row = by.get(key) ?? { name: p.name, target: p.target, ais: new Set<string>() };
+    by.set(key, row);
+    row.ais.add(p.m);
+  }
+  return [...by.values()].map((r) => ({ name: r.name, target: r.target, ais: r.ais.size }))
+    .sort((a, b) => b.ais - a.ais || a.name.localeCompare(b.name, "ko"));
+}

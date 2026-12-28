@@ -1,5 +1,6 @@
 import answersJson from "../data/answers.json";
 import productsJson from "../data/products.json";
+import { tally } from "./match.ts";
 import { cubes, perServing } from "./sugar.ts";
 import type { Answers, Catalog, Family, Product } from "./types.ts";
 
@@ -59,3 +60,17 @@ export function fresh(categoryId: string) {
 
 export const featured = () =>
   [...catalog.families].filter((f) => f.category === "granola").sort((a, b) => recommenders(b) - recommenders(a))[0];
+
+export const questions = () => catalog.categories.flatMap((c) => c.questions.map((slug) => ({ slug, c, text: answers.questions.find((q) => q.slug === slug)?.text ?? `${c.name} 질문` })));
+
+/** 이번 주 이 질문에 AI가 추천한 이름. 자료에 있는 제품은 1회 분량의 당류를 붙인다. */
+export function asked(slug: string) {
+  return tally((answers.picks ?? []).filter((p) => p.q === slug && p.w === latest())).map((r) => {
+    const f = catalog.families.find((x) => x.id === r.target || x.products.some((p) => p.code === r.target));
+    if (!f) return { ...r, href: null, label: r.name, g: null };
+    const all = flavors(f);
+    const one = all.find((x) => x.code === r.target);
+    const lo = one?.g ?? all[0].g, hi = one?.g ?? all.at(-1)!.g;
+    return { ...r, href: `/p/${f.id}`, label: one?.name ?? f.name, g: { lo, hi } };
+  });
+}
