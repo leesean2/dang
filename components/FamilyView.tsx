@@ -1,4 +1,4 @@
-import { answers, category, catalog, flavors, questionUrl, recommenders, said } from "../lib/data.ts";
+import { answers, category, catalog, flavors, picked, questionUrl, recommenders, said } from "../lib/data.ts";
 import { atServing } from "../lib/sugar.ts";
 import type { Family } from "../lib/types.ts";
 import Viewer from "./Viewer.tsx";
@@ -16,7 +16,7 @@ export default function FamilyView({ f }: { f: Family }) {
         <h2>AI가 말한 당류</h2>
         {answers.weeks[0] && <p className="meta">{answers.weeks[0]} 주 측정{n > 0 && `, 이 이름을 추천한 AI ${n}곳`}</p>}
         {talk.length === 0 ? (
-          <p>{answers.at ? "이 제품의 당류를 숫자로 말한 AI 답이 없습니다." : "AI 답을 아직 받지 않았습니다. 아래 질문 페이지에서 볼 수 있습니다."}</p>
+          <p>{!picked(f) ? "최근 AI 추천에 없던 제품입니다. 라벨 값만 보여 드립니다." : answers.at ? "이 제품의 당류를 숫자로 말한 AI 답이 없습니다." : "AI 답을 아직 받지 않았습니다. 아래 질문 페이지에서 볼 수 있습니다."}</p>
         ) : (
           <ul className="talk">
             {talk.map((s) => {

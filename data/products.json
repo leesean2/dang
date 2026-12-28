@@ -523,6 +523,244 @@
      "aliases": []
     }
    ]
+  },
+  {
+   "id": "kellogg-confrost",
+   "category": "granola",
+   "name": "켈로그 콘푸로스트",
+   "aliases": [],
+   "products": [
+    {
+     "code": "P116-400040000-000081",
+     "name": "콘푸로스트",
+     "sugarPer100": 35,
+     "maker": "농심켈로그",
+     "aliases": []
+    },
+    {
+     "code": "P116-400040000-000116",
+     "name": "콘푸로스트 다크초코",
+     "sugarPer100": 31,
+     "maker": "농심켈로그",
+     "aliases": []
+    },
+    {
+     "code": "P116-400040000-000082",
+     "name": "콘푸로스트 라이트",
+     "sugarPer100": 16.67,
+     "maker": "농심켈로그",
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "id": "kellogg-chex",
+   "category": "granola",
+   "name": "켈로그 첵스초코",
+   "aliases": [],
+   "products": [
+    {
+     "code": "P116-400040000-000051",
+     "name": "오곡으로 만든 첵스초코",
+     "sugarPer100": 30,
+     "maker": "농심켈로그",
+     "aliases": []
+    },
+    {
+     "code": "P116-400040000-000052",
+     "name": "오곡으로 만든 첵스초코 레인보우",
+     "sugarPer100": 33,
+     "maker": "농심켈로그",
+     "aliases": []
+    },
+    {
+     "code": "P116-400040000-000053",
+     "name": "오곡으로 만든 첵스초코 마시멜로",
+     "sugarPer100": 33,
+     "maker": "농심켈로그",
+     "aliases": []
+    },
+    {
+     "code": "P116-400070200-000231",
+     "name": "오곡으로 만든 첵스초코 매직팝핑볼",
+     "sugarPer100": 30,
+     "maker": "농심켈로그",
+     "aliases": []
+    },
+    {
+     "code": "P116-705070200-001302",
+     "name": "오곡으로 만든 첵스초코 쿠키앤크림",
+     "sugarPer100": 16.6,
+     "maker": "농심켈로그",
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "id": "cornflight",
+   "category": "granola",
+   "name": "동서 콘푸라이트",
+   "aliases": [],
+   "products": [
+    {
+     "code": "P116-400040000-000078",
+     "name": "콘푸라이트",
+     "sugarPer100": 33.33,
+     "maker": "동서식품",
+     "aliases": []
+    },
+    {
+     "code": "P116-400040000-000079",
+     "name": "콘푸라이트1/3라이트",
+     "sugarPer100": 20,
+     "maker": "동서식품",
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "id": "cocoball",
+   "category": "granola",
+   "name": "동서 오곡코코볼",
+   "aliases": [],
+   "products": [
+    {
+     "code": "P116-400040000-000060",
+     "name": "오곡코코볼",
+     "sugarPer100": 30,
+     "maker": "동서식품",
+     "aliases": []
+    },
+    {
+     "code": "P116-400040000-000062",
+     "name": "오곡코코볼정글탐험대",
+     "sugarPer100": 30,
+     "maker": "동서식품",
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "id": "o-granola-original",
+   "category": "granola",
+   "name": "오리온 오그래놀라",
+   "aliases": [],
+   "products": [
+    {
+     "code": "P116-400070200-000432",
+     "name": "오그래놀라 오리지널",
+     "sugarPer100": 4.4,
+     "maker": "오리온",
+     "aliases": []
+    },
+    {
+     "code": "P116-400070200-000064",
+     "name": "오그래놀라 단백질",
+     "sugarPer100": 21,
+     "maker": "오리온",
+     "aliases": [
+      "오리온 오!그래놀라 단백질"
+     ]
+    },
+    {
+     "code": "P116-400040000-000045",
+     "name": "오그래놀라 검은콩",
+     "sugarPer100": 27,
+     "maker": "오리온",
+     "aliases": []
+    },
+    {
+     "code": "P116-400040000-000046",
+     "name": "오그래놀라 과일",
+     "sugarPer100": 28,
+     "maker": "오리온",
+     "aliases": []
+    },
+    {
+     "code": "P116-400040000-000049",
+     "name": "오그래놀라 크랜베리 아몬드",
+     "sugarPer100": 36,
+     "maker": "오리온",
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "id": "dryou-bar",
+   "category": "snack",
+   "name": "닥터유 단백질바",
+   "aliases": [],
+   "products": [
+    {
+     "code": "P101-106000100-008650",
+     "name": "단백질바 저당",
+     "sugarPer100": 4.8,
+     "maker": "오리온",
+     "aliases": []
+    },
+    {
+     "code": "P101-106000100-007056",
+     "name": "닥터유 프로 단백질바",
+     "sugarPer100": 12.86,
+     "maker": "오리온",
+     "aliases": [
+      "오리온 닥터유 프로 단백질바"
+     ]
+    },
+    {
+     "code": "P101-106000100-000386",
+     "name": "단백질바",
+     "sugarPer100": 20,
+     "maker": "오리온",
+     "aliases": []
+    },
+    {
+     "code": "P101-106000100-007057",
+     "name": "닥터유 프로 단백질바 크런치",
+     "sugarPer100": 12.86,
+     "maker": "오리온",
+     "aliases": [
+      "오리온 닥터유 프로 단백질바 크런치"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "easy-protein-bar",
+   "category": "snack",
+   "name": "롯데 이지프로틴 단백질바",
+   "aliases": [],
+   "products": [
+    {
+     "code": "P101-106000100-001706",
+     "name": "이지프로틴 에너지단백질바",
+     "sugarPer100": 11.6,
+     "maker": "롯데웰푸드",
+     "aliases": []
+    },
+    {
+     "code": "P101-106000100-002860",
+     "name": "이지프로틴 식물성단백질바",
+     "sugarPer100": 12.96,
+     "maker": "롯데웰푸드",
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "id": "kikkoman",
+   "category": "soymilk",
+   "name": "기꼬만 무가당 두유",
+   "aliases": [],
+   "products": [
+    {
+     "code": "P109-500050100-000036",
+     "name": "기꼬만 무가당 두유 200ml",
+     "sugarPer100": 0.8,
+     "maker": "KIKKOMAN SOYFOODS",
+     "aliases": []
+    }
+   ]
   }
  ]
 }

@@ -11,7 +11,7 @@ export default function Home() {
       <FamilyView f={featured()} />
       <CartList items={items} />
       <section>
-        <h2>다른 추천 제품</h2>
+        <h2>다른 제품</h2>
         <ul className="rows">
           {catalog.categories.map((c) => {
             const names = fresh(c.id);

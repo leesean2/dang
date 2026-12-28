@@ -32,6 +32,12 @@ export const recommenders = (f: Family) => {
   return new Set((answers.picks ?? []).filter((p) => p.w === latest() && p.target && ids.has(p.target)).map((p) => p.m)).size;
 };
 
+/** 받아 둔 주 가운데 한 번이라도 AI가 추천했는지 */
+export const picked = (f: Family) => {
+  const ids = idsOf(f);
+  return (answers.picks ?? []).some((p) => p.target && ids.has(p.target));
+};
+
 /** AI마다 가장 최근에 한 당류 말. */
 export function said(f: Family) {
   const ids = idsOf(f);
