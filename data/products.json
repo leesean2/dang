@@ -1,0 +1,528 @@
+{
+ "asOf": "2026-12-23",
+ "source": "https://www.data.go.kr/data/15100066/standard.do",
+ "categories": [
+  {
+   "id": "granola",
+   "name": "그래놀라·시리얼",
+   "serving": 30,
+   "unit": "g",
+   "questions": [
+    "food-breakfast-best-granola-2",
+    "food-breakfast-best-protein-cereal"
+   ]
+  },
+  {
+   "id": "snack",
+   "name": "단백질 과자",
+   "serving": 30,
+   "unit": "g",
+   "questions": [
+    "food-snacks-best-diet-snack"
+   ]
+  },
+  {
+   "id": "soymilk",
+   "name": "무가당 두유",
+   "serving": 200,
+   "unit": "ml",
+   "questions": [
+    "food-dairy-best-plant-milk-2"
+   ]
+  }
+ ],
+ "families": [
+  {
+   "id": "kellogg-protein",
+   "category": "granola",
+   "name": "켈로그 프로틴 그래놀라",
+   "aliases": [
+    "켈로그 프로틴 그래놀라"
+   ],
+   "products": [
+    {
+     "code": "P116-400070200-000307",
+     "name": "프로틴 그래놀라 제로슈거",
+     "sugarPer100": 0.48,
+     "maker": "농심켈로그",
+     "aliases": [
+      "켈로그 프로틴 그래놀라 제로슈거"
+     ]
+    },
+    {
+     "code": "P116-400070200-000306",
+     "name": "프로틴 그래놀라 다크 초코",
+     "sugarPer100": 17.5,
+     "maker": "농심켈로그",
+     "aliases": []
+    },
+    {
+     "code": "P116-400070200-000136",
+     "name": "프로틴 그래놀라 미숫가루큐브 & 검정약콩",
+     "sugarPer100": 18,
+     "maker": "농심켈로그",
+     "aliases": []
+    },
+    {
+     "code": "P116-400070200-000137",
+     "name": "프로틴 그래놀라 요거트 큐브 & 베리",
+     "sugarPer100": 18,
+     "maker": "농심켈로그",
+     "aliases": []
+    },
+    {
+     "code": "P116-400040000-000091",
+     "name": "프로틴 그래놀라 다크초코볼",
+     "sugarPer100": 23,
+     "maker": "농심켈로그",
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "id": "o-granola",
+   "category": "granola",
+   "name": "오 그래놀라 저당",
+   "aliases": [],
+   "products": [
+    {
+     "code": "P116-400070200-000261",
+     "name": "오그래놀라 저당 통보리",
+     "sugarPer100": 4.33,
+     "maker": "농업회사법인오리온농협",
+     "aliases": [
+      "오리온 마켓오네이처 오 그래놀라 저당 통보리"
+     ]
+    },
+    {
+     "code": "P116-400070200-000515",
+     "name": "오그래놀라 저당 카카오",
+     "sugarPer100": 4.9,
+     "maker": "오리온",
+     "aliases": [
+      "오리온 오!그래놀라 저당 카카오"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kellogg-low",
+   "category": "granola",
+   "name": "켈로그 저당 그래놀라",
+   "aliases": [
+    "켈로그 저당 그래놀라"
+   ],
+   "products": [
+    {
+     "code": "P116-705070200-002291",
+     "name": "저당 그래놀라",
+     "sugarPer100": 4.6,
+     "maker": "농심켈로그",
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "id": "zerohack",
+   "category": "granola",
+   "name": "제로핵 고단백 그래놀라",
+   "aliases": [
+    "제로핵 프로틴그래놀라",
+    "제로핵 고단백 무당 그래놀라"
+   ],
+   "products": [
+    {
+     "code": "P101-106000100-007746",
+     "name": "제로핵 고단백 무당 그래놀라 곡물맛",
+     "sugarPer100": 0.43,
+     "maker": "아우노",
+     "aliases": [
+      "제로핵 프로틴그래놀라 (곡물맛)"
+     ]
+    },
+    {
+     "code": "P101-106000100-007747",
+     "name": "제로핵 고단백 무당 그래놀라 초코맛",
+     "sugarPer100": 0.39,
+     "maker": "아우노",
+     "aliases": [
+      "제로핵 프로틴그래놀라 (초코맛)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heycereal",
+   "category": "granola",
+   "name": "헤이씨리",
+   "aliases": [
+    "헤이씨리 프로틴 시리얼"
+   ],
+   "products": [
+    {
+     "code": "P101-106000100-004529",
+     "name": "헤이씨리 오리지널",
+     "sugarPer100": 0,
+     "maker": "마음푸드",
+     "aliases": [
+      "헤이씨리 오리지널"
+     ]
+    },
+    {
+     "code": "P101-106000100-004528",
+     "name": "헤이씨리 바나나",
+     "sugarPer100": 0,
+     "maker": "마음푸드",
+     "aliases": []
+    },
+    {
+     "code": "P101-106000100-007600",
+     "name": "헤이씨리 옥수수",
+     "sugarPer100": 0.4,
+     "maker": "아우노",
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "id": "muhwadang",
+   "category": "granola",
+   "name": "무화당 그래놀라",
+   "aliases": [
+    "무화당 그래놀라"
+   ],
+   "products": [
+    {
+     "code": "P116-400070200-000031",
+     "name": "무화당 그래놀라 갈릭",
+     "sugarPer100": 1.4,
+     "maker": "세동",
+     "aliases": []
+    },
+    {
+     "code": "P124-200020000-000064",
+     "name": "무화당 그래놀라 카카오",
+     "sugarPer100": 2,
+     "maker": "세동",
+     "aliases": []
+    },
+    {
+     "code": "P124-200020000-000063",
+     "name": "무화당 그래놀라 시나몬",
+     "sugarPer100": 2.6,
+     "maker": "세동",
+     "aliases": []
+    },
+    {
+     "code": "P124-200020000-000062",
+     "name": "무화당 그래놀라 바나나",
+     "sugarPer100": 2.7,
+     "maker": "세동",
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "id": "dryou-chip",
+   "category": "snack",
+   "name": "닥터유 단백질칩",
+   "aliases": [
+    "닥터유 단백질칩"
+   ],
+   "products": [
+    {
+     "code": "P101-104000100-002493",
+     "name": "단백질칩 해물야끼소바맛",
+     "sugarPer100": 5,
+     "maker": "오리온",
+     "aliases": []
+    },
+    {
+     "code": "P101-106000100-002133",
+     "name": "단백질칩 버터구이오징어맛",
+     "sugarPer100": 8.33,
+     "maker": "오리온",
+     "aliases": []
+    },
+    {
+     "code": "P101-106000100-002134",
+     "name": "단백질칩 칠리살사맛",
+     "sugarPer100": 10,
+     "maker": "오리온",
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "id": "redibloom-pop",
+   "category": "snack",
+   "name": "레디블룸 프로틴팝",
+   "aliases": [
+    "레디블룸 프로틴팝"
+   ],
+   "products": [
+    {
+     "code": "P101-104000100-002355",
+     "name": "레디블룸 프로틴팝 구운양파맛",
+     "sugarPer100": 0,
+     "maker": "씨앤미",
+     "aliases": []
+    },
+    {
+     "code": "P101-104000100-002356",
+     "name": "레디블룸 프로틴팝 매운새우맛",
+     "sugarPer100": 0,
+     "maker": "씨앤미",
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "id": "fingerpop",
+   "category": "snack",
+   "name": "베노프 핑거팝",
+   "aliases": [
+    "베노프 핑거팝"
+   ],
+   "products": [
+    {
+     "code": "P101-106000100-002619",
+     "name": "핑거팝 어니언",
+     "sugarPer100": 1.46,
+     "maker": "베노프하우스",
+     "aliases": []
+    },
+    {
+     "code": "P101-106000100-002618",
+     "name": "핑거팝 바베큐",
+     "sugarPer100": 2.29,
+     "maker": "베노프하우스",
+     "aliases": []
+    },
+    {
+     "code": "P101-106000100-002617",
+     "name": "핑거팝 매콤달콤",
+     "sugarPer100": 3.33,
+     "maker": "베노프하우스",
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "id": "kkorangji",
+   "category": "snack",
+   "name": "꼬랑지 프로틴 나쵸칩",
+   "aliases": [
+    "꼬랑지 프로틴 나쵸칩"
+   ],
+   "products": [
+    {
+     "code": "P101-104000100-003067",
+     "name": "프로틴 나쵸칩 김치맛",
+     "sugarPer100": 4,
+     "maker": "꼬랑지마카롱",
+     "aliases": []
+    },
+    {
+     "code": "P101-104000100-003066",
+     "name": "프로틴 나쵸칩 갈릭맛",
+     "sugarPer100": 6,
+     "maker": "꼬랑지마카롱",
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "id": "innocent",
+   "category": "snack",
+   "name": "이노센트 프로틴 크런치볼",
+   "aliases": [
+    "이노센트 저당 프로틴 크런치볼"
+   ],
+   "products": [
+    {
+     "code": "P101-106000100-003228",
+     "name": "이노센트 프로틴 크런치볼 치즈향",
+     "sugarPer100": 1.75,
+     "maker": "베노프하우스",
+     "aliases": []
+    },
+    {
+     "code": "P101-106000100-003227",
+     "name": "이노센트 프로틴 크런치볼 바베큐맛",
+     "sugarPer100": 2,
+     "maker": "베노프하우스",
+     "aliases": [
+      "이노센트 프로틴 크런치볼 바베큐맛"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maeil",
+   "category": "soymilk",
+   "name": "매일두유 99.9",
+   "aliases": [
+    "매일두유 99.9"
+   ],
+   "products": [
+    {
+     "code": "P109-500050200-000587",
+     "name": "매일두유 99.9 서리태",
+     "sugarPer100": 0.84,
+     "maker": "매일유업",
+     "aliases": []
+    },
+    {
+     "code": "P109-500050200-000516",
+     "name": "매일두유 99.9",
+     "sugarPer100": 0.95,
+     "maker": "매일유업",
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "id": "hanmi",
+   "category": "soymilk",
+   "name": "한미 완전두유",
+   "aliases": [],
+   "products": [
+    {
+     "code": "P109-500050200-000387",
+     "name": "완전두유 더진한 국산콩 무가당",
+     "sugarPer100": 0.32,
+     "maker": "한미사이언스",
+     "aliases": [
+      "한미 완전두유 국산콩 무가당",
+      "한미 완전두유 더진한 무가당"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vegemil",
+   "category": "soymilk",
+   "name": "베지밀",
+   "aliases": [],
+   "products": [
+    {
+     "code": "P109-500050200-000052",
+     "name": "베지밀 무첨가 두유",
+     "sugarPer100": 1.05,
+     "maker": "정식품",
+     "aliases": [
+      "베지밀 무첨가 국산콩 두유"
+     ]
+    },
+    {
+     "code": "P109-500050200-000139",
+     "name": "베지밀 국산콩 두유 검은콩 고칼슘",
+     "sugarPer100": 3.84,
+     "maker": "정식품",
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "id": "yonsei",
+   "category": "soymilk",
+   "name": "연세두유 무가당",
+   "aliases": [],
+   "products": [
+    {
+     "code": "P109-500050200-000383",
+     "name": "연세두유 무가당 국산약콩",
+     "sugarPer100": 0.53,
+     "maker": "연세유업",
+     "aliases": [
+      "연세두유 무가당 국산약콩"
+     ]
+    },
+    {
+     "code": "P109-500050200-000284",
+     "name": "연세두유 무가당 두유 검은콩",
+     "sugarPer100": 0.53,
+     "maker": "연세유업",
+     "aliases": [
+      "연세두유 무가당 두유 (검은콩)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "erom",
+   "category": "soymilk",
+   "name": "황성주 박사의 이롬 국산콩 두유",
+   "aliases": [
+    "이롬 황성주 박사의 국산콩두유 무가당"
+   ],
+   "products": [
+    {
+     "code": "P109-500050200-000601",
+     "name": "황성주 박사의 이롬 국산콩 두유 무가당 고칼슘",
+     "sugarPer100": 0.21,
+     "maker": "연세유업",
+     "aliases": []
+    },
+    {
+     "code": "P109-500050200-000706",
+     "name": "황성주 박사의 이롬 국산콩 두유 약콩 무가당",
+     "sugarPer100": 0.26,
+     "maker": "연세유업",
+     "aliases": []
+    },
+    {
+     "code": "P109-500050200-000746",
+     "name": "황성주 박사의 이롬 국산콩 두유 무가당 약콩 99",
+     "sugarPer100": 0.53,
+     "maker": "연세유업",
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "id": "samyuk",
+   "category": "soymilk",
+   "name": "삼육두유",
+   "aliases": [],
+   "products": [
+    {
+     "code": "P109-500050200-000331",
+     "name": "삼육두유 순수",
+     "sugarPer100": 0.79,
+     "maker": "네이처세븐",
+     "aliases": [
+      "삼육두유 순수"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gokmul",
+   "category": "soymilk",
+   "name": "곡물도감 콩물두유",
+   "aliases": [
+    "곡물도감 서리태 콩물 두유"
+   ],
+   "products": [
+    {
+     "code": "P109-500050200-000356",
+     "name": "곡물도감 21곡 서리태 가득 콩물두유",
+     "sugarPer100": 0.19,
+     "maker": "논산딸기랜드",
+     "aliases": [
+      "곡물도감 21곡 서리태 가득 콩물두유"
+     ]
+    },
+    {
+     "code": "P109-500050200-000720",
+     "name": "곡물도감 약콩 서리태 가득 콩물두유",
+     "sugarPer100": 0.3,
+     "maker": "논산딸기랜드",
+     "aliases": []
+    }
+   ]
+  }
+ ]
+}
