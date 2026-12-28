@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Mini from "../../../components/Mini.tsx";
 import { answers, asked, questions, questionUrl, shareImage } from "../../../lib/data.ts";
 import { words } from "../../../lib/sugar.ts";
 
@@ -35,17 +36,18 @@ export default async function Page({ params }: Props) {
               <li key={r.target}>
                 <Link href={r.href!}>{r.label}</Link>
                 <span><b>{r.g!.lo === r.g!.hi ? `${r.g!.lo}g, ${words(r.g!.lo)}` : `${r.g!.lo}g에서 ${r.g!.hi}g (맛에 따라)`}</b> · AI {r.ais}곳 추천</span>
+                <Mini lo={r.g!.lo} hi={r.g!.hi} />
               </li>
             ))}
           </ul>
           {rows.length > known.length && (
-            <section>
-              <h2>당류를 확인하지 못한 이름</h2>
+            <details>
+              <summary>당류를 확인하지 못한 이름 {rows.length - known.length}개</summary>
               <p className="meta">자료에서 같은 제품을 찾지 못했습니다. 사기 전에 포장의 영양정보를 보세요.</p>
               <ul className="rows">
                 {rows.filter((r) => !r.g).map((r) => <li key={r.name}>{r.label}<span>AI {r.ais}곳 추천</span></li>)}
               </ul>
-            </section>
+            </details>
           )}
         </>
       )}

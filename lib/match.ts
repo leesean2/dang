@@ -22,6 +22,12 @@ const VALUE_LINE = /^\s*(?:[-*•]\s*)?\**(?:당|영양|100|1회|1봉|1개|한 (
 // "당류 0g이라는 뜻은 아니에요"
 const DENIED = /0\s*g\s*(?:을|이라는|인)?\s*(?:뜻|건|것은)[^.]*(?:아니|아닙)/;
 
+/** 화면에 옮길 한 줄. 마크다운 기호, 링크, 출처 번호를 지운다. */
+export function quote(line: string) {
+  const s = line.replace(/\(?\[[^\]]*\]\([^)\s]*\)?\)?|\[\d+\]/g, "").replace(/[*#|]+/g, " ").replace(/\s+/g, " ").trim().replace(/^(?:[-•]|\d+[.)])\s*/, "");
+  return s.length > 120 ? `${s.slice(0, 119)}…` : s;
+}
+
 /** 답 한 편에서 "어느 제품에 당류 몇 g"을 뽑는다. 제목 줄이 바뀌면 앞 제품과 끊는다. */
 export function says(ix: Index, text: string) {
   const out: { target: string; sugar: number; per: number | null; unit: "g" | "ml" | null; line: string }[] = [];
@@ -34,7 +40,7 @@ export function says(ix: Index, text: string) {
     const c = claim(line);
     const who = found ?? (!table && age <= 4 && VALUE_LINE.test(line) ? target : null);
     // "A 또는 B. 당류 …"는 누구 값인지 알 수 없다.
-    if (c && who && !DENIED.test(line.replace(/\*/g, "")) && !line.includes("또는")) out.push({ target: who, ...c, line: line.replace(/[*#|]+/g, " ").replace(/\s+/g, " ").replace(/^\s*(?:[-•]|\d+[.)])\s*/, "").trim().slice(0, 120) });
+    if (c && who && !DENIED.test(line.replace(/\*/g, "")) && !line.includes("또는")) out.push({ target: who, ...c, line: quote(line) });
   }
   return out;
 }

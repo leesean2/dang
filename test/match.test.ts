@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { exact, index, says, tally } from "../lib/match.ts";
+import { exact, index, says, tally, quote } from "../lib/match.ts";
 import type { Catalog } from "../lib/types.ts";
 
 const c: Catalog = JSON.parse(readFileSync("data/products.json", "utf8"));
@@ -62,4 +62,10 @@ test("질문의 추천은 AI 수로 세고, 같은 제품의 다른 이름은 �
     { name: "나", m: "a", target: "x" },
   ]);
   assert.deepEqual(rows.map((r) => [r.name, r.ais]), [["가 두유", 2], ["나", 1]]);
+});
+
+test("AI 문장에서 링크와 출처 번호를 지우고, 자른 곳은 표시한다", () => {
+  assert.equal(quote("- **당류 4.6g** 이에요. ([kellogg.co.kr](https://www.kellogg.co.kr/a?b=1))[10]"), "당류 4.6g 이에요.");
+  assert.equal(quote("당류 1g ([oriongroup.co.kr](https://www.oriongroup.co.kr/board"), "당류 1g");
+  assert.equal(quote("가".repeat(130)), "가".repeat(119) + "…");
 });

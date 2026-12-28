@@ -2,17 +2,23 @@
 import { useEffect, useRef, useState } from "react";
 import { at, grab, make, PAD, pose, step, tilt, type Cube } from "@/lib/physics";
 
-const S = 46;
+// 조각이 적으면 크게 그려 쟁반이 비어 보이지 않게 한다
+const size = (count: number) => (count <= 6 ? 64 : 46);
 type Permission = { requestPermission?: () => Promise<string> };
 
 // 삼성 인터넷의 어두운 화면은 CSS 색과 그림을 어둡게 바꾸지만 캔버스는 그대로 둔다. 각설탕이 희게 남도록 캔버스에 그린다.
 function draw(c: HTMLCanvasElement) {
   const x = c.getContext("2d");
   if (!x) return;
-  const r = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight, half = h < w;
+  const r = devicePixelRatio || 1, half = c.clientHeight < c.clientWidth;
+  let w = c.clientWidth, h = c.clientHeight;
   c.width = w * r;
   c.height = h * r;
-  x.scale(r, r);
+  // 무늬는 46px 조각을 기준으로 그리고 크기에 맞춰 늘린다
+  const k = w / 46;
+  x.scale(r * k, r * k);
+  w /= k;
+  h /= k;
   x.beginPath();
   if (x.roundRect) x.roundRect(0, 0, w, h, 5); else x.rect(0, 0, w, h);
   x.clip();
@@ -58,6 +64,7 @@ export default function Cubes({ count, label }: { count: number; label: string }
   useEffect(() => {
     const el = box.current!;
     const nodes = [...el.querySelectorAll<HTMLCanvasElement>(".cube")];
+    const S = size(count);
     nodes.forEach(draw);
     let W = el.clientWidth;
     const H = el.clientHeight; // 높이는 CSS에서 고정
@@ -135,7 +142,7 @@ export default function Cubes({ count, label }: { count: number; label: string }
     <>
       <div className="tray" ref={box} role="img" aria-label={label}>
         {count === 0 && <p>각설탕 없음</p>}
-        {Array.from({ length: Math.ceil(count) }, (_, i) => <canvas key={`${count}-${i}`} className={i < whole ? "cube" : "cube half"} />)}
+        {Array.from({ length: Math.ceil(count) }, (_, i) => <canvas key={`${count}-${i}`} className={i < whole ? "cube" : "cube half"} style={{ width: size(count), height: i < whole ? size(count) : size(count) / 2 }} />)}
       </div>
       <p className="hint">
         {needsAsk && !tilting ? (
