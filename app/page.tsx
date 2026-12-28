@@ -7,7 +7,7 @@ export default function Home() {
   const items = catalog.families.flatMap((f) => flavors(f).map((x) => ({ code: x.code, name: x.name, g: x.g, href: `/p/${f.id}` })));
   return (
     <>
-      <h1>AI가 저당이라던 그거, 각설탕 몇 조각?</h1>
+      <h1>AI가 저당이라던 그거, 각설탕 몇&nbsp;조각?</h1>
       <FamilyView f={featured()} />
       <CartList items={items} />
       <section>

@@ -2,8 +2,32 @@
 import { useEffect, useRef, useState } from "react";
 
 const S = 46;
+const PAD = 8;
 type Body = { x: number; y: number; vx: number; vy: number; h: number };
 type Permission = { requestPermission?: () => Promise<string> };
+
+// 삼성 인터넷의 어두운 화면은 CSS 색과 그림을 어둡게 바꾸지만 캔버스는 그대로 둔다. 각설탕이 희게 남도록 캔버스에 그린다.
+function draw(c: HTMLCanvasElement) {
+  const x = c.getContext("2d");
+  if (!x) return;
+  const r = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight, half = h < w;
+  c.width = w * r;
+  c.height = h * r;
+  x.scale(r, r);
+  x.beginPath();
+  if (x.roundRect) x.roundRect(0, 0, w, h, 5); else x.rect(0, 0, w, h);
+  x.clip();
+  x.fillStyle = "#fff";
+  x.fillRect(0, 0, w, h);
+  x.fillStyle = "#cfc8b8";
+  x.fillRect(0, h - (half ? 4 : 7), w, 7);
+  x.fillStyle = "#d8d2c4";
+  for (const [cx, cy, s] of half ? [[9, 9, 1.3], [27, 7, 1], [36, 13, 1.2]] : [[9, 11, 1.3], [27, 7, 1], [36, 20, 1.4], [17, 26, 1], [30, 33, 1.2], [8, 35, 1]]) {
+    x.beginPath();
+    x.arc(cx, cy, s, 0, Math.PI * 2);
+    x.fill();
+  }
+}
 
 /** 각설탕 쟁반. 휴대폰을 기울이거나 손가락으로 끌면 굴러간다. */
 export default function Cubes({ count, label }: { count: number; label: string }) {
@@ -17,7 +41,9 @@ export default function Cubes({ count, label }: { count: number; label: string }
       if (e.gamma == null || e.beta == null) return;
       const clamp = (v: number) => Math.max(-1, Math.min(1, v));
       // 바닥에 눕힌 휴대폰(beta 0)에서도 각설탕이 떠 있지 않게 아래로 조금 당긴다.
-      gravity.current = { x: clamp(e.gamma / 30), y: clamp((e.beta + 15) / 30) };
+      const turn = screen.orientation?.angle ?? 0;
+      const [side, down] = turn === 90 ? [e.beta, -e.gamma] : turn === 270 ? [-e.beta, e.gamma] : [e.gamma, e.beta];
+      gravity.current = { x: clamp(side / 30), y: clamp((down + 15) / 30) };
       setTilting(true);
     });
   };
@@ -30,7 +56,8 @@ export default function Cubes({ count, label }: { count: number; label: string }
 
   useEffect(() => {
     const el = box.current!;
-    const nodes = [...el.querySelectorAll<HTMLElement>(".cube")];
+    const nodes = [...el.querySelectorAll<HTMLCanvasElement>(".cube")];
+    nodes.forEach(draw);
     const W = el.clientWidth, H = el.clientHeight;
     const cols = Math.max(1, Math.floor(W / (S + 8)));
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -39,7 +66,7 @@ export default function Cubes({ count, label }: { count: number; label: string }
       const row = Math.floor(i / cols);
       return {
         x: (W - cols * (S + 8)) / 2 + (i % cols) * (S + 8) + (row % 2) * 6,
-        y: still ? H - (row + 1) * (S + 2) + (S - h) : -S - row * (S + 14) - (i % cols) * 9,
+        y: still ? H - PAD - (row + 1) * (S + 2) + (S - h) : -S - row * (S + 14) - (i % cols) * 9,
         vx: 0, vy: 0, h,
       };
     });
@@ -71,8 +98,8 @@ export default function Cubes({ count, label }: { count: number; label: string }
             }
           }
         for (const b of bodies) {
-          if (b.x < 0 || b.x > W - S) { b.x = Math.max(0, Math.min(W - S, b.x)); b.vx *= -0.3; }
-          if (b.y > H - b.h) { b.y = H - b.h; b.vy *= -0.25; }
+          if (b.x < PAD || b.x > W - S - PAD) { b.x = Math.max(PAD, Math.min(W - S - PAD, b.x)); b.vx *= -0.3; }
+          if (b.y > H - PAD - b.h) { b.y = H - PAD - b.h; b.vy *= -0.25; }
           if (b.y < 0 && b.vy < 0) { b.y = 0; b.vy = 0; }
         }
       }
@@ -105,7 +132,7 @@ export default function Cubes({ count, label }: { count: number; label: string }
     <>
       <div className="tray" ref={box} role="img" aria-label={label}>
         {count === 0 && <p>각설탕 없음</p>}
-        {Array.from({ length: Math.ceil(count) }, (_, i) => <i key={`${count}-${i}`} className={i < whole ? "cube" : "cube half"} />)}
+        {Array.from({ length: Math.ceil(count) }, (_, i) => <canvas key={`${count}-${i}`} className={i < whole ? "cube" : "cube half"} />)}
       </div>
       <p className="hint">
         {needsAsk && !tilting ? (

@@ -34,7 +34,7 @@ export function says(ix: Index, text: string) {
     const c = claim(line);
     const who = found ?? (!table && age <= 4 && VALUE_LINE.test(line) ? target : null);
     // "A 또는 B. 당류 …"는 누구 값인지 알 수 없다.
-    if (c && who && !DENIED.test(line.replace(/\*/g, "")) && !line.includes("또는")) out.push({ target: who, ...c, line: line.replace(/[*#|]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 120) });
+    if (c && who && !DENIED.test(line.replace(/\*/g, "")) && !line.includes("또는")) out.push({ target: who, ...c, line: line.replace(/[*#|]+/g, " ").replace(/\s+/g, " ").replace(/^\s*(?:[-•]|\d+[.)])\s*/, "").trim().slice(0, 120) });
   }
   return out;
 }

@@ -28,7 +28,7 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <p className="crumb"><Link href={`/c/${f.category}`}>{category(f.category).name}</Link></p>
-      <h1>{f.name}, 각설탕 몇 조각?</h1>
+      <h1>{f.name}, 각설탕 몇&nbsp;조각?</h1>
       <FamilyView f={f} />
     </>
   );
