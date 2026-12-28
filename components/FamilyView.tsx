@@ -26,7 +26,7 @@ export default function FamilyView({ f }: { f: Family }) {
                   <p><b>{answers.models[s.m] ?? s.m}</b> {s.per ? `${s.per}${s.unit}에 ` : "기준 없이 "}당류 {s.sugar}g</p>
                   <p className="meta">
                     {mine !== null && `${c.serving}${c.unit}로 바꾸면 ${mine}g. `}
-                    {nameOf(s.target) ?? "맛을 정하지 않음"} · <a href={questionUrl(s.q)}>GenRank에서 답 보기</a> ({s.w})
+                    {nameOf(s.target) ?? "맛을 정하지 않음"} · <a href={questionUrl(s.q)}>GenRank에서 답 보기</a> <span className="date">({s.w})</span>
                   </p>
                   <blockquote>{s.line}</blockquote>
                 </li>

@@ -121,7 +121,7 @@ export default function Cubes({ count, label }: { count: number; label: string }
       </div>
       <p className="hint">
         {needsAsk && !tilting ? (
-          <button type="button" className="text" onClick={async () => {
+          <button type="button" className="tilt" onClick={async () => {
             const ok = await (DeviceOrientationEvent as unknown as Permission).requestPermission!().catch(() => "denied");
             setNeedsAsk(false);
             if (ok === "granted") listen();
